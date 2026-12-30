@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090c14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>TOPAÇ — Kutsal Ruhlar Arenası</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b0e18'/%3E%3Ccircle cx='32' cy='32' r='26' fill='%231d4ed8' stroke='%23f4d27d' stroke-width='3'/%3E%3Crect x='27' y='2' width='10' height='8' rx='2' fill='%23f4d27d' stroke='%230b0e18' stroke-width='2'/%3E%3Crect x='27' y='54' width='10' height='8' rx='2' fill='%23f4d27d' stroke='%230b0e18' stroke-width='2'/%3E%3Crect x='2' y='27' width='8' height='10' rx='2' fill='%23f4d27d' stroke='%230b0e18' stroke-width='2'/%3E%3Crect x='54' y='27' width='8' height='10' rx='2' fill='%23f4d27d' stroke='%230b0e18' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23facc15' stroke='%230b0e18' stroke-width='3'/%3E%3Cpolygon points='32,16 37,27 49,32 37,37 32,48 27,37 15,32 27,27' fill='%232ee6d6' stroke='%230b0e18' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fef08a' stroke='%230b0e18' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Screen Effects -->
+  <div id="anime-speedlines" class="fx-layer"></div>
+  <div id="damage-flash" class="fx-layer"></div>
+  <div id="ultimate-banner" class="hidden">
+    <div class="ult-slash"></div>
+    <div class="ult-content">
+      <img id="ult-spirit-img" class="ult-crest" src="./assets/art/spirit_bozkurt.svg" alt="" />
+      <div id="ult-spirit-sub" class="ult-sub">KUTSAL RUH ÇAĞRISI</div>
+      <div id="ult-spirit-name" class="ult-title">BOZKURT</div>
+      <div id="ult-skill-name" class="ult-skill">GÖK KURT HÜCUMU</div>
+    </div>
+  </div>
+  <div id="letterbox-top" class="letterbox hidden"></div>
+  <div id="letterbox-bottom" class="letterbox hidden"></div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container"></div>
+
+  <!-- Live FPS Counter -->
+  <div id="fps-counter" class="fps-counter hidden">60 FPS</div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-screen" class="screen-overlay">
+    <div class="loading-box">
+      <img class="loading-crest" src="./assets/art/spirit_bozkurt.svg" alt="TOPAÇ" />
+      <h1 class="brand-title small">TOPAÇ</h1>
+      <p id="loading-status">Kutsal arenalar hazırlanıyor...</p>
+      <div class="loading-bar"><div id="loading-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- HUB MAIN MENU (Categorized, Low-Clutter Control Center) -->
+  <div id="menu-ui" class="screen-overlay hidden">
+    <div class="menu-gradient"></div>
+    <div class="menu-content hub-content">
+      <div class="brand-block hub-brand-block">
+        <div class="brand-eyebrow">KUTSAL RUHLAR ARENASI</div>
+        <h1 class="brand-title hub-title">TOPAÇ</h1>
+      </div>
+
+      <!-- Compact Profile & Currencies Header -->
+      <div id="hub-profile-bar" class="hub-profile-bar glass-panel">
+        <div class="hub-profile-top">
+          <div class="player-badge">
+            <div id="hub-lvl" class="lvl-circle">1</div>
+            <div>
+              <div id="hub-name" class="p-name">Tuğrul</div>
+              <div class="xp-track hub-xp-track"><div id="hub-xp-fill"></div></div>
+            </div>
+          </div>
+          <span id="menu-ws-status" class="status-pill offline">Çevrimiçi: Bağlanıyor</span>
+        </div>
+        <div class="hub-stats-row">
+          <span class="jeton-pill" title="Premium Jeton">🪙 <b id="hub-jeton">50</b></span>
+          <span title="Altın">◈ <b id="hub-gold">180</b></span>
+          <span title="Ruh Puanı">✦ <b id="hub-ruh">40</b> RUH</span>
+          <span title="Meteor Demiri">⬡ <b id="hub-ore">8</b></span>
+          <span title="Ruh Parçası">❖ <b id="hub-shards">2</b></span>
+          <span title="Galibiyet">🏆 <b id="hub-wins">0</b></span>
+        </div>
+      </div>
+
+      <!-- Active Story Mission Card -->
+      <div id="hub-story-card" class="hub-story-card glass-panel">
+        <div class="hub-story-meta">
+          <span id="hub-story-ch" class="q-tag">BÖLÜM I • KÜLLERDEN UYANIŞ</span>
+          <div id="hub-story-title" class="hub-story-title">Yeni Yolculuk — 2 Saatlik Destan</div>
+          <div id="hub-story-obj" class="hub-story-obj">Karakterini ve başlangıç kutsal ruhunu seçerek başla.</div>
+        </div>
+        <button id="btn-story-play" class="btn-primary hub-story-btn">
+          <span id="btn-story-label">HİKAYEYE BAŞLA</span>
+          <small id="btn-story-sub">Küllerden Uyanış</small>
+        </button>
+      </div>
+
+      <!-- Battle Modes Section -->
+      <div class="hub-section-label">SAVAŞ MODLARI</div>
+      <div class="hub-grid">
+        <button id="btn-quick-arena" class="hub-btn accent">
+          <strong>⚡ HIZLI MAÇ</strong>
+          <small>Rastgele Arena</small>
+        </button>
+        <button id="btn-online-menu" class="hub-btn">
+          <strong>🌐 ODA KUR &amp; ÇEVRİMİÇİ</strong>
+          <small>Arena Seç • PvP / Özel Oda</small>
+        </button>
+        <button id="btn-tournament-menu" class="hub-btn">
+          <strong>🏆 TURNUVALAR</strong>
+          <small>4 Kupa • 8'li Eleme</small>
+        </button>
+        <button id="btn-training-menu" class="hub-btn">
+          <strong>🎯 ANTRENMAN</strong>
+          <small>Hızlı Ruh • Pratik</small>
+        </button>
+      </div>
+
+      <!-- Workshop & Character Section -->
+      <div class="hub-section-label">ATÖLYE &amp; KARAKTER</div>
+      <div class="hub-grid">
+        <button id="btn-workshop-menu" class="hub-btn">
+          <strong>⚙ TOPAÇ ATÖLYESİ</strong>
+          <small>3D Parça &amp; Yükseltme</small>
+        </button>
+        <button id="btn-shop-menu" class="hub-btn">
+          <strong>🏠 DÜKKAN &amp; EVİM</strong>
+          <small>Topaç, Kıyafet, Depo</small>
+        </button>
+        <button id="btn-creator-menu" class="hub-btn">
+          <strong>👤 KARAKTERİM</strong>
+          <small>Yüz, Saç, Kıyafet &amp; Ses</small>
+        </button>
+        <button id="btn-journal-menu" class="hub-btn">
+          <strong>📜 GÖREVLER &amp; LORE</strong>
+          <small>Hikaye, 8 Ruh, 12 Yazıt</small>
+        </button>
+      </div>
+
+      <!-- Compact Monetization Strip -->
+      <div class="hub-monetize-row">
+        <button id="btn-store-menu" class="btn-jeton-store">🪙 JETON MAĞAZASI <small>Satın Al &amp; Özel</small></button>
+        <button id="btn-free-ad-menu" class="btn-reward-ad">🎬 ÜCRETSİZ +25 JETON <small id="hub-ad-left">Reklam İzle (10/10)</small></button>
+      </div>
+
+      <!-- Bottom Utility Row -->
+      <div class="menu-row-mini">
+        <button id="btn-settings-menu" class="btn-secondary compact">⚙ AYARLAR &amp; KONTROLLER</button>
+        <button id="btn-quality-menu" class="btn-ghost">Grafik: Sinematik</button>
+        <button id="btn-audio-menu" class="btn-ghost">Ses: Açık</button>
+      </div>
+
+      <div class="menu-footer">
+        <span>Türk Mitolojisi • 8 Kutsal Canavar • 10 Arena</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHARACTER CREATOR -->
+  <div id="creator-ui" class="screen-overlay split-ui hidden">
+    <div class="side-panel left glass-panel">
+      <div class="panel-header">
+        <h2>KARAKTER YARAT</h2>
+        <p>Efsanen nasıl görünsün?</p>
+      </div>
+      <div class="form-group">
+        <label>Savaşçı Adı</label>
+        <input id="cc-name" type="text" maxlength="16" placeholder="Adını gir..." value="Tuğrul" />
+      </div>
+      <div class="form-group">
+        <label>Cinsiyet</label>
+        <div class="seg-buttons">
+          <button data-gender="male" class="seg-btn active">Erkek</button>
+          <button data-gender="female" class="seg-btn">Kadın</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Ten Rengi</label>
+        <div id="cc-skin-swatches" class="swatch-row"></div>
+      </div>
+      <div class="form-group">
+        <label>Saç Stili</label>
+        <div id="cc-hair-styles" class="chip-grid"></div>
+      </div>
+      <div class="form-group">
+        <label>Saç Rengi</label>
+        <div id="cc-hair-colors" class="swatch-row"></div>
+      </div>
+      <div class="form-group">
+        <label>Göz Rengi</label>
+        <div id="cc-eye-colors" class="swatch-row"></div>
+      </div>
+      <div class="form-group">
+        <label>Kostüm</label>
+        <div id="cc-outfits" class="chip-grid"></div>
+      </div>
+      <div class="form-group">
+        <label>Kostüm Ana / Vurgu Rengi</label>
+        <div id="cc-outfit-primary" class="swatch-row"></div>
+        <div id="cc-outfit-accent" class="swatch-row" style="margin-top:6px;"></div>
+      </div>
+      <div class="form-group">
+        <label>Kaş • Burun • Ağız/Dudak • Sakal</label>
+        <div class="chip-grid" style="grid-template-columns:1fr 1fr;">
+          <select id="cc-eyebrows" class="input-select"></select>
+          <select id="cc-nose" class="input-select"></select>
+          <select id="cc-mouth" class="input-select"></select>
+          <select id="cc-beard" class="input-select"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Yüz İşareti • Başlık</label>
+        <div class="chip-grid" style="grid-template-columns:1fr 1fr;">
+          <select id="cc-facemark" class="input-select"></select>
+          <select id="cc-headgear" class="input-select"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Bacak • Ayak • El</label>
+        <div class="chip-grid" style="grid-template-columns:1fr 1fr 1fr;">
+          <select id="cc-legs" class="input-select"></select>
+          <select id="cc-feet" class="input-select"></select>
+          <select id="cc-hands" class="input-select"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Karakter Seslendirmesi</label>
+        <div style="display:flex; gap:6px;">
+          <select id="cc-voice" class="input-select" style="flex:1;"></select>
+          <button id="cc-voice-test" type="button" class="btn-chip">Dinle</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="creator-center-hint">
+      <span>Döndürmek için sürükle</span>
+    </div>
+
+    <div class="side-panel right glass-panel">
+      <div class="panel-header">
+        <h2>BAŞLANGIÇ KUTSAL RUHU</h2>
+        <p>İlk topacına can verecek mitolojik ruhu seç</p>
+      </div>
+      <div id="cc-spirit-list" class="spirit-pick-list"></div>
+      <div class="panel-footer">
+        <button id="cc-back" class="btn-ghost">Geri</button>
+        <button id="cc-confirm" class="btn-primary compact">YOLCULUĞA BAŞLA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPAÇ WORKSHOP & UPGRADE -->
+  <div id="workshop-ui" class="screen-overlay split-ui hidden">
+    <div class="side-panel left glass-panel">
+      <div class="panel-header row">
+        <div>
+          <h2>TOPAÇ ATÖLYESİ</h2>
+          <p>Parçaları düzenle ve Usta Demir'in ocağında geliştir</p>
+        </div>
+        <button id="ws-close" class="btn-icon" title="Kapat (ESC)">✕</button>
+      </div>
+
+      <div id="ws-resources" class="resource-strip"></div>
+
+      <div class="loadout-tabs">
+        <button class="loadout-btn active" data-slot="0">Dizilim 1</button>
+        <button class="loadout-btn" data-slot="1">Dizilim 2</button>
+        <button class="loadout-btn" data-slot="2">Dizilim 3</button>
+      </div>
+
+      <div class="ws-tabs">
+        <button class="ws-tab active" data-tab="ring">Halka</button>
+        <button class="ws-tab" data-tab="disk">Disk</button>
+        <button class="ws-tab" data-tab="tip">Uç</button>
+        <button class="ws-tab" data-tab="spirit">Kutsal Ruh</button>
+        <button class="ws-tab" data-tab="paint">Boya</button>
+      </div>
+
+      <div id="ws-part-list" class="ws-part-list"></div>
+    </div>
+
+    <div class="workshop-center-controls">
+      <button id="ws-explode" class="btn-chip">Patlatılmış Görünüm</button>
+      <button id="ws-spin-test" class="btn-chip">Dönüş Testi</button>
+    </div>
+
+    <div class="side-panel right glass-panel">
+      <div class="panel-header">
+        <h2 id="ws-topac-name">BOZKURT TOPACI</h2>
+        <p id="ws-spirit-role">Saldırı / Hız</p>
+      </div>
+      <div id="ws-stats" class="stat-bars"></div>
+      <div id="ws-spirit-skills" class="skill-preview-list"></div>
+      <div class="upgrade-box">
+        <div class="upgrade-head">
+          <span>Geliştirme Seviyesi</span>
+          <strong id="ws-level-label">Sv. 1 / 10</strong>
+        </div>
+        <div id="ws-upgrade-cost" class="upgrade-cost"></div>
+        <button id="ws-upgrade-btn" class="btn-primary compact full">TOPACI GELİŞTİR</button>
+      </div>
+      <div class="panel-footer">
+        <button id="ws-battle-test" class="btn-secondary compact full">Arenada Dene</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BATTLE HUD -->
+  <div id="battle-hud" class="hud-layer hidden">
+    <div class="battle-top">
+      <div class="fighter-card left">
+        <div class="f-head">
+          <span class="f-id">
+            <img id="bt-p-chip" class="bt-chip-icon" src="./assets/art/spirit_bozkurt.svg" alt="" />
+            <strong id="bt-p-name">OYUNCU</strong>
+          </span>
+          <span id="bt-p-spirit" class="spirit-tag">BOZKURT</span>
+        </div>
+        <div class="bar-wrap rpm"><div id="bt-p-rpm" class="bar-fill"></div><span id="bt-p-rpm-txt">100%</span></div>
+        <div class="bar-wrap hp"><div id="bt-p-hp" class="bar-fill"></div><span class="bar-lbl">DAYANIKLILIK</span></div>
+        <div class="bar-wrap energy"><div id="bt-p-energy" class="bar-fill"></div><span id="bt-p-energy-txt">RUH %0</span></div>
+        <div id="bt-p-pips" class="round-pips"></div>
+        <div id="bt-p-buffs" class="buff-strip"></div>
+      </div>
+
+      <div class="battle-center-score">
+        <div id="bt-arena-name" class="arena-mini">ALTAY ORMANI</div>
+        <div id="bt-round-label" class="round-num">RAUNT 1</div>
+        <div id="bt-timer" class="battle-timer">02:00</div>
+        <div id="bt-hazard-alert" class="hazard-alert hidden"></div>
+      </div>
+
+      <div class="fighter-card right">
+        <div class="f-head">
+          <span id="bt-e-spirit" class="spirit-tag">ERLİK</span>
+          <span class="f-id">
+            <strong id="bt-e-name">RAKİP</strong>
+            <img id="bt-e-chip" class="bt-chip-icon enemy" src="./assets/art/spirit_erlik.svg" alt="" />
+          </span>
+        </div>
+        <div class="bar-wrap rpm"><div id="bt-e-rpm" class="bar-fill"></div><span id="bt-e-rpm-txt">100%</span></div>
+        <div class="bar-wrap hp"><div id="bt-e-hp" class="bar-fill"></div><span class="bar-lbl">DAYANIKLILIK</span></div>
+        <div class="bar-wrap energy"><div id="bt-e-energy" class="bar-fill"></div><span id="bt-e-energy-txt">RUH %0</span></div>
+        <div id="bt-e-pips" class="round-pips"></div>
+        <div id="bt-e-buffs" class="buff-strip"></div>
+      </div>
+    </div>
+
+    <!-- Dramatic Callout & Combo Badge & Floating Impact Popups -->
+    <div id="bt-float-layer" class="float-layer"></div>
+    <div id="bt-combo-badge" class="combo-badge hidden">2x KOMBO!</div>
+    <div id="bt-callout" class="battle-callout hidden">3</div>
+    <!-- Character Voice Shout Subtitle -->
+    <div id="bt-voice-shout" class="hidden" style="position:absolute; bottom:108px; left:50%; transform:translateX(-50%); background:rgba(12,15,24,0.88); border:1.5px solid #f4d27d; color:#fff5d6; padding:7px 20px; border-radius:999px; font-weight:800; font-style:italic; font-size:15px; letter-spacing:0.6px; z-index:40;"></div>
+
+    <!-- Launch Timing Bar -->
+    <div id="bt-launch-ui" class="launch-ui hidden">
+      <div class="launch-label">GÜÇLÜ FIRLATIŞ İÇİN <span class="key-badge">SPACE</span> VEYA TIKLA!</div>
+      <div class="launch-track">
+        <div class="launch-sweet"></div>
+        <div id="bt-launch-needle" class="launch-needle"></div>
+      </div>
+      <div id="bt-launch-result" class="launch-result"></div>
+    </div>
+
+    <!-- Live Tactical Arena Mini-Radar -->
+    <canvas id="bt-radar" width="112" height="112" class="bt-radar" aria-label="Arena Radarı"></canvas>
+
+    <!-- Mobile Multi-Touch Virtual Joystick -->
+    <div id="touch-joystick-zone" class="touch-joystick-zone" aria-label="Sanal Joystick">
+      <div id="touch-joystick-base" class="touch-joystick-base">
+        <div id="touch-joystick-knob" class="touch-joystick-knob"></div>
+      </div>
+    </div>
+
+    <!-- Controls & Skills -->
+    <div class="battle-bottom">
+      <div class="ctrl-hints">
+        <span><kbd>WASD</kbd> TPS Sürüş</span>
+        <span><kbd>SHIFT</kbd> Dash / İniş</span>
+        <span><kbd>SPACE</kbd> Zıpla</span>
+        <span><kbd>TAB</kbd> Kamera Kilidi</span>
+      </div>
+      <div class="skill-dock">
+        <div class="skill-slot" id="sk-dash">
+          <div class="sk-cd"></div>
+          <kbd>SHIFT</kbd>
+          <div class="sk-name">Atılım</div>
+          <span class="sk-cd-txt"></span>
+        </div>
+        <div class="skill-slot" id="sk-jump">
+          <div class="sk-cd"></div>
+          <kbd>SPACE</kbd>
+          <div class="sk-name">Zıpla</div>
+          <span class="sk-cd-txt"></span>
+        </div>
+        <div class="skill-slot spirit-sk" id="sk-q">
+          <div class="sk-cd"></div>
+          <kbd>Q</kbd>
+          <div class="sk-name" id="sk-q-name">Pençe</div>
+          <span class="sk-cd-txt"></span>
+        </div>
+        <div class="skill-slot spirit-sk" id="sk-e">
+          <div class="sk-cd"></div>
+          <kbd>E</kbd>
+          <div class="sk-name" id="sk-e-name">Uluma</div>
+          <span class="sk-cd-txt"></span>
+        </div>
+        <div class="skill-slot ultimate-sk" id="sk-r">
+          <div class="sk-cd"></div>
+          <kbd>R</kbd>
+          <div class="sk-name" id="sk-r-name">ULTİ</div>
+          <span class="sk-cd-txt">%100</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button id="bt-settings-btn" class="btn-ghost mini" title="Ayarlar">⚙ Ayarlar</button>
+        <button id="bt-quit-btn" class="btn-ghost mini">Çık</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY DIALOGUE BOX -->
+  <div id="dialogue-ui" class="dialogue-overlay hidden">
+    <div class="dialogue-card glass-panel dlg-with-portrait">
+      <img id="dlg-portrait" class="dlg-portrait hidden" src="" alt="" />
+      <div class="dlg-main">
+        <div class="dlg-speaker-row">
+          <div id="dlg-speaker" class="dlg-speaker">USTA DEMİR</div>
+          <div id="dlg-title" class="dlg-title">Altay Köyü Topaç Ustası</div>
+        </div>
+        <p id="dlg-text" class="dlg-text"></p>
+        <div class="dlg-actions">
+          <span class="dlg-hint">Devam etmek için [SPACE] / Tıkla</span>
+          <button id="dlg-next" class="btn-primary compact">Devam ▸</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER INTRO CARD -->
+  <div id="chapter-card" class="chapter-card hidden">
+    <div id="ccard-num" class="ccard-num">BÖLÜM I</div>
+    <div id="ccard-title" class="ccard-title">KÜLLERDEN UYANIŞ</div>
+    <div id="ccard-sub" class="ccard-sub">Altay Ormanı'nın kadim topaçları yeniden dönüyor.</div>
+  </div>
+
+  <!-- TOURNAMENT BRACKET MODAL -->
+  <div id="tournament-ui" class="modal-overlay hidden">
+    <div class="modal-box wide glass-panel">
+      <div class="panel-header row">
+        <div>
+          <h2>TURNUVULAR</h2>
+          <p>8 yarışmacılı eleme şemasında şampiyonluk kupasını kazan</p>
+        </div>
+        <button class="btn-icon modal-close" data-close="tournament-ui">✕</button>
+      </div>
+      <div id="trn-tabs" class="trn-tabs"></div>
+      <div id="trn-body" class="trn-body"></div>
+    </div>
+  </div>
+
+  <!-- JOURNAL / QUESTS / LORE / SPIRITS -->
+  <div id="journal-ui" class="modal-overlay hidden">
+    <div class="modal-box wide glass-panel">
+      <div class="panel-header row">
+        <div>
+          <h2>GÖREVLER, YAZITLAR & KUTSAL RUHLAR</h2>
+          <p>2 saatlik destanın ilerleyişi ve Türk mitolojisi arşivi</p>
+        </div>
+        <button class="btn-icon modal-close" data-close="journal-ui">✕</button>
+      </div>
+      <div class="ws-tabs" id="jrn-tabs">
+        <button class="ws-tab active" data-jtab="main">Ana Hikaye</button>
+        <button class="ws-tab" data-jtab="side">Yan Görevler</button>
+        <button class="ws-tab" data-jtab="spirits">Kutsal Ruhlar (8)</button>
+        <button class="ws-tab" data-jtab="lore">Kadim Yazıtlar</button>
+      </div>
+      <div id="jrn-body" class="jrn-body"></div>
+    </div>
+  </div>
+
+  <!-- ONLINE HUB & ROOM CREATION -->
+  <div id="online-ui" class="modal-overlay hidden">
+    <div class="modal-box wide glass-panel">
+      <div class="panel-header row">
+        <div>
+          <h2>ODA KUR &amp; ÇEVRİMİÇİ ARENA</h2>
+          <p>Arena seçerek özel oda kur, arkadaşınla veya yapay zeka ile kapış</p>
+        </div>
+        <button class="btn-icon modal-close" data-close="online-ui">✕</button>
+      </div>
+      <div class="online-grid">
+        <div class="online-col">
+          <div class="status-bar">
+            <span id="on-status" class="status-pill offline">Bağlanıyor...</span>
+            <span id="on-count">0 Oyuncu</span>
+          </div>
+          <div class="form-group">
+            <label>Arena Seç (10 Arena)</label>
+            <div id="on-arena-picker" class="on-arena-picker"></div>
+            <select id="on-arena-select" class="input-select hidden" aria-hidden="true"></select>
+          </div>
+          <div class="online-btn-stack">
+            <button id="on-quick-match" class="btn-primary compact full">Hızlı PvP Eşleşme</button>
+            <button id="on-create-room" class="btn-secondary compact full">Özel Oda Kur</button>
+            <div class="join-row">
+              <input id="on-room-code" type="text" maxlength="4" placeholder="ODA KODU" />
+              <button id="on-join-room" class="btn-secondary compact">Katıl</button>
+            </div>
+            <button id="on-ranked-bot" class="btn-ghost compact full">Seçili Arenada AI Maçı Başlat</button>
+          </div>
+          <div id="on-room-status" class="room-status-box hidden"></div>
+          <div class="sub-head">Çevrimiçi Oyuncular</div>
+          <div id="on-player-list" class="on-player-list"></div>
+        </div>
+        <div class="online-col">
+          <div class="sub-head">Genel Sohbet</div>
+          <div id="on-chat-log" class="chat-log"></div>
+          <div class="chat-send-row">
+            <input id="on-chat-input" type="text" maxlength="160" placeholder="Mesaj yaz..." />
+            <button id="on-chat-send" class="btn-primary compact">Gönder</button>
+          </div>
+        </div>
+        <div class="online-col">
+          <div class="sub-head">Şampiyonlar Sıralaması</div>
+          <div id="on-leaderboard" class="leaderboard-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DUEL INVITE POPUP -->
+  <div id="invite-popup" class="invite-popup glass-panel hidden">
+    <div id="invite-text">Bir oyuncu seni düelloya davet etti!</div>
+    <div class="invite-btns">
+      <button id="invite-accept" class="btn-primary compact">Kabul Et</button>
+      <button id="invite-decline" class="btn-ghost compact">Reddet</button>
+    </div>
+  </div>
+
+  <!-- MATCH RESULT MODAL -->
+  <div id="result-ui" class="modal-overlay hidden">
+    <div class="modal-box result-box glass-panel">
+      <div id="res-kicker" class="res-kicker">ZAFER</div>
+      <h2 id="res-title" class="res-title">RAKİP YENİLDİ!</h2>
+      <p id="res-sub" class="res-sub"></p>
+      <div id="res-rewards" class="res-rewards"></div>
+      <div class="res-actions">
+        <button id="res-ad-double" class="btn-reward-ad compact">🎬 Reklam İzle: 2x Ödül +15 Jeton</button>
+        <button id="res-rematch" class="btn-secondary compact">Tekrar Oyna</button>
+        <button id="res-continue" class="btn-primary compact">Devam Et</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOUSE / SHOP / TEAM MODAL -->
+  <div id="city-modal" class="modal-overlay hidden">
+    <div class="modal-box wide glass-panel">
+      <div class="panel-header row">
+        <div>
+          <h2 id="city-modal-title">TOPAÇ DÜKKANI & EVİM</h2>
+          <p id="city-modal-sub">Ahşap topaçtan efsaneye yüksel, eşyalarını evinde sakla</p>
+        </div>
+        <button class="btn-icon modal-close" data-close="city-modal">✕</button>
+      </div>
+      <div class="ws-tabs" id="city-tabs">
+        <button class="ws-tab active" data-ctab="topac_shop">Topaç Dükkanı</button>
+        <button class="ws-tab" data-ctab="cloth_shop">Kıyafet Dükkanı</button>
+        <button class="ws-tab" data-ctab="house_storage">Evim: Depo</button>
+        <button class="ws-tab" data-ctab="house_wardrobe">Evim: Gardırop</button>
+        <button class="ws-tab" data-ctab="teams">Takım Arama</button>
+      </div>
+      <div id="city-modal-body" class="jrn-body"></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settings-ui" class="modal-overlay hidden">
+    <div class="modal-box wide glass-panel settings-modal">
+      <div class="panel-header row">
+        <div>
+          <h2>OYUN AYARLARI</h2>
+          <p>Tüm grafik, ses, kamera, tuş ve kayıt ayarlarını anlık olarak düzenle</p>
+        </div>
+        <button class="btn-icon modal-close" data-close="settings-ui">✕</button>
+      </div>
+      <div class="ws-tabs" id="settings-tabs">
+        <button class="ws-tab active" data-stab="graphics">Görüntü & Grafik</button>
+        <button class="ws-tab" data-stab="audio">Ses & Müzik</button>
+        <button class="ws-tab" data-stab="gameplay">Kamera & Oynanış</button>
+        <button class="ws-tab" data-stab="controls">Kontroller</button>
+        <button class="ws-tab" data-stab="account">Kayıt & Hesap</button>
+      </div>
+      <div id="settings-body" class="settings-body"></div>
+      <div class="settings-footer">
+        <button id="settings-reset-all" class="btn-ghost compact">Varsayılana Sıfırla</button>
+        <button id="settings-done" class="btn-primary compact">Kaydet & Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JETON STORE MODAL -->
+  <div id="store-ui" class="modal-overlay hidden">
+    <div class="modal-box wide glass-panel store-modal">
+      <div class="panel-header row">
+        <div>
+          <h2>🪙 JETON MAĞAZASI</h2>
+          <p>Premium Jeton paketleri, ücretsiz reklam ödülleri ve özel sandıklar</p>
+        </div>
+        <button class="btn-icon modal-close" data-close="store-ui">✕</button>
+      </div>
+      <div class="store-balance-strip">
+        <span class="jeton-pill">🪙 <b id="store-jeton">50</b> Jeton</span>
+        <span>◈ <b id="store-gold">180</b> Altın</span>
+        <span>✦ <b id="store-ruh">40</b> Ruh</span>
+        <span id="store-vip-badge" class="store-status-tag vip hidden">👑 VIP REKLAMSIZ</span>
+        <span id="store-boost-badge" class="store-status-tag boost hidden">2x XP &amp; Ruh</span>
+        <span id="store-platform" class="store-status-tag">Web Test Modu</span>
+      </div>
+      <div class="ws-tabs" id="store-tabs">
+        <button class="ws-tab active" data-sttab="packs">🪙 Jeton Paketleri</button>
+        <button class="ws-tab" data-sttab="ads">🎬 Reklam İzle</button>
+        <button class="ws-tab" data-sttab="exclusives">✨ Jeton Özel Mağaza</button>
+      </div>
+      <div id="store-body" class="store-body"></div>
+      <div class="store-footer">
+        <button id="btn-restore-purchases" class="btn-ghost compact">↻ Satın Alımları Geri Yükle</button>
+        <a href="./privacy.html" target="_blank" rel="noopener" class="store-privacy-link">Gizlilik Politikası</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- REWARDED VIDEO AD OVERLAY -->
+  <div id="ad-overlay" class="ad-overlay hidden">
+    <div class="ad-card glass-panel">
+      <div class="ad-top-row">
+        <span class="ad-pill">🎬 ÖDÜLLÜ REKLAM</span>
+        <span id="ad-countdown" class="ad-timer">5s</span>
+      </div>
+      <div class="ad-promo">
+        <img class="ad-promo-crest" src="./assets/art/spirit_bozkurt.svg" alt="TOPAÇ" />
+        <h3>TOPAÇ: KUTSAL RUHLAR ARENASI</h3>
+        <p>8 efsanevi Türk mitolojisi ruhunu topla, Topacını geliştir ve turnuva şampiyonu ol!</p>
+      </div>
+      <div class="ad-progress-track">
+        <div id="ad-progress-fill" class="ad-progress-fill"></div>
+      </div>
+      <div class="ad-footer">
+        <small>Ödülün süre dolduğunda otomatik olarak hesabına eklenecek.</small>
+        <button id="ad-cancel-btn" class="btn-ghost mini">Kapat (Ödül Yok)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIRST-LAUNCH KVKK / AD CONSENT BAR -->
+  <div id="consent-bar" class="consent-bar glass-panel hidden" role="dialog" aria-label="Gizlilik ve Çerez Bildirimi">
+    <p class="consent-text">TOPAÇ kayıtlarını cihazında saklar; isteğe bağlı çevrimiçi maç, Jeton mağazası ve ödüllü reklamlar içerir. <a href="./privacy.html" target="_blank" rel="noopener">Gizlilik Politikası</a></p>
+    <button id="btn-consent-ok" class="btn-primary compact">Anladım</button>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

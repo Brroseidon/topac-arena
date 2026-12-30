@@ -1,0 +1,13 @@
+{
+  "appId": "com.topac.arena",
+  "appName": "TOPAÇ",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#090c14",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="field_tulpar">
+      <circle cx="256" cy="256" r="172"/>
+    </clipPath>
+    <clipPath id="face_tulpar">
+      <circle cx="256" cy="256" r="222"/>
+    </clipPath>
+    <path id="namearc_tulpar" d="M55.0,284.3 A203,203 0 0,0 457.0,284.3"/>
+  </defs>
+
+  <!-- 4 authentic 1999 Bit-Chip locking tabs/notches -->
+  
+    <g transform="rotate(0 256 256)">
+      <polygon points="462,222 496,230 502,240 502,272 496,282 462,290" fill="#075985" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+      <polygon points="472,242 493,245 493,267 472,270" fill="#120f1a"/>
+      <line x1="470" y1="234" x2="491" y2="238" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <g transform="rotate(90 256 256)">
+      <polygon points="462,222 496,230 502,240 502,272 496,282 462,290" fill="#075985" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+      <polygon points="472,242 493,245 493,267 472,270" fill="#120f1a"/>
+      <line x1="470" y1="234" x2="491" y2="238" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <g transform="rotate(180 256 256)">
+      <polygon points="462,222 496,230 502,240 502,272 496,282 462,290" fill="#38bdf8" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+      <polygon points="472,242 493,245 493,267 472,270" fill="#120f1a"/>
+      <line x1="470" y1="234" x2="491" y2="238" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <g transform="rotate(270 256 256)">
+      <polygon points="462,222 496,230 502,240 502,272 496,282 462,290" fill="#38bdf8" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+      <polygon points="472,242 493,245 493,267 472,270" fill="#120f1a"/>
+      <line x1="470" y1="234" x2="491" y2="238" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+  <!-- Outer colored locking bezel (hard cel 3-tone ring) -->
+  <circle cx="256" cy="256" r="224" fill="#0284c7" stroke="#120f1a" stroke-width="11"/>
+  <g clip-path="url(#face_tulpar)">
+    <!-- Top-left cel highlight arc on bezel -->
+    <path d="M81.2,349.0 A198,198 0 0,1 349.0,81.2" fill="none" stroke="#38bdf8" stroke-width="52"/>
+    <!-- Bottom-right cel shadow arc on bezel -->
+    <path d="M430.8,163.0 A198,198 0 0,1 163.0,430.8" fill="none" stroke="#075985" stroke-width="52"/>
+  </g>
+  <!-- Crisp molded seam grooves & top crest markers -->
+  <line x1="428" y1="256" x2="480" y2="256" stroke="#120f1a" stroke-width="6" transform="rotate(45 256 256)"/>
+  <line x1="428" y1="256" x2="480" y2="256" stroke="#120f1a" stroke-width="6" transform="rotate(135 256 256)"/>
+  <line x1="428" y1="256" x2="480" y2="256" stroke="#120f1a" stroke-width="6" transform="rotate(225 256 256)"/>
+  <line x1="428" y1="256" x2="480" y2="256" stroke="#120f1a" stroke-width="6" transform="rotate(315 256 256)"/>
+  
+  <polygon points="256,42 269,56 256,70 243,56" fill="#fef08a" stroke="#120f1a" stroke-width="5"/>
+  <path d="M158,86 L186,74 L194,84 L166,96 Z" fill="#fef08a" stroke="#120f1a" stroke-width="3.5"/>
+  <path d="M354,86 L326,74 L318,84 L346,96 Z" fill="#fef08a" stroke="#120f1a" stroke-width="3.5"/>
+
+  <!-- Dark curved Turkish nameplate arc at bottom inside bezel -->
+  <path d="M72.0,371.0 A217,217 0 0,0 440.0,371.0 L401.9,347.1 A172,172 0 0,1 110.1,347.1 Z" fill="#120f1a" stroke="#120f1a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M110.1,354.4 A176,176 0 0,0 401.9,354.4 L398.6,352.2 A172,172 0 0,1 113.4,352.2 Z" fill="#fef08a"/>
+  <path d="M76.1,377.3 A217,217 0 0,0 435.9,377.3 L432.6,375.1 A213,213 0 0,1 79.4,375.1 Z" fill="#fef08a"/>
+  <text font-family="Arial Black, Impact, 'Trebuchet MS', sans-serif" font-weight="900" font-size="27" letter-spacing="5.0" fill="#fefce8">
+    <textPath href="#namearc_tulpar" startOffset="50%" text-anchor="middle">TULPAR</textPath>
+  </text>
+
+  <!-- Circular inner Bit-Chip artwork field (golden-yellow #facc15 / carved wood) -->
+  <g clip-path="url(#field_tulpar)">
+    
+    <circle cx="256" cy="256" r="174" fill="#facc15"/>
+    <path d="M256,256 L437.6,291.3 L426.7,327.4 Z" fill="#fde047"/>
+    <path d="M256,256 L359.5,409.4 L326.2,427.2 Z" fill="#fde047"/>
+    <path d="M256,256 L220.7,437.6 L184.6,426.7 Z" fill="#fde047"/>
+    <path d="M256,256 L102.6,359.5 L84.8,326.2 Z" fill="#fde047"/>
+    <path d="M256,256 L74.4,220.7 L85.3,184.6 Z" fill="#fde047"/>
+    <path d="M256,256 L152.5,102.6 L185.8,84.8 Z" fill="#fde047"/>
+    <path d="M256,256 L291.3,74.4 L327.4,85.3 Z" fill="#fde047"/>
+    <path d="M256,256 L409.4,152.5 L427.2,185.8 Z" fill="#fde047"/>
+    <!-- Crisp flat cel inner shadow crescent (bottom-right) -->
+    <path d="M398,148 A170,170 0 0,1 142,394 A170,170 0 0,0 398,148 Z" fill="#eab308"/>
+    <!-- Concentric anime target speed ring -->
+    <circle cx="256" cy="256" r="150" fill="none" stroke="#120f1a" stroke-width="4" opacity="0.22"/>
+    
+    <!-- Sweeping layered cel wings -->
+    <path d="M242,272 L94,166 L130,214 L84,224 L144,264 L104,284 L196,318 Z" fill="#f8fafc" stroke="#120f1a" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M236,282 L116,232 L152,268 L196,304 Z" fill="#7dd3fc"/>
+    <path d="M270,272 L418,166 L382,214 L428,224 L368,264 L408,284 L316,318 Z" fill="#bae6fd" stroke="#120f1a" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M276,282 L396,232 L360,268 L316,304 Z" fill="#0284c7"/>
+    <!-- Dynamic flowing wind mane -->
+    <path d="M244,122 L176,136 L206,172 L162,196 L216,214 L256,162 Z" fill="#0ea5e9" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M268,122 L336,136 L306,172 L350,196 L296,214 L256,162 Z" fill="#0369a1" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+    <!-- Pointed ears & crest horn -->
+    <polygon points="212,162 198,96 244,142" fill="#f8fafc" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+    <polygon points="300,162 314,96 268,142" fill="#bae6fd" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+    <!-- Fierce noble stallion head -->
+    <polygon points="256,118 322,188 308,264 334,344 274,394 238,394 178,344 204,264 190,188" fill="#f8fafc" stroke="#120f1a" stroke-width="12" stroke-linejoin="round"/>
+    <polygon points="256,122 318,188 304,264 330,342 272,390 256,390" fill="#bae6fd"/>
+    <!-- Forehead golden diamond star & cheek armor -->
+    <polygon points="256,154 278,196 256,232 234,196" fill="#0284c7" stroke="#120f1a" stroke-width="7"/>
+    <polygon points="256,168 268,196 256,216 244,196" fill="#fef08a"/>
+    <!-- Fierce cyan anime eyes -->
+    <polygon points="198,224 248,244 232,272 204,256" fill="#0284c7" stroke="#120f1a" stroke-width="8" stroke-linejoin="round"/>
+    <polygon points="314,224 264,244 280,272 308,256" fill="#0284c7" stroke="#120f1a" stroke-width="8" stroke-linejoin="round"/>
+    <polygon points="214,238 238,248 228,260" fill="#ffffff"/>
+    <polygon points="298,238 274,248 284,260" fill="#ffffff"/>
+    <!-- Flared muzzle & bridle -->
+    <polygon points="218,326 256,312 294,326 278,370 256,382 234,370" fill="#1e293b" stroke="#120f1a" stroke-width="7"/>
+    <polygon points="232,334 246,352 226,356" fill="#0ea5e9"/>
+    <polygon points="280,334 266,352 286,356" fill="#0ea5e9"/>
+    <!-- Razor wind slash across bottom -->
+    <path d="M108,358 Q256,418 404,352" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+    <path d="M108,358 Q256,418 404,352" fill="none" stroke="#120f1a" stroke-width="4" stroke-linecap="round"/>
+        
+  </g>
+
+  <!-- Sharp diagonal white anime gloss reflection across top-left -->
+  <g clip-path="url(#face_tulpar)">
+    <polygon points="18,176 176,18 232,18 18,232" fill="#ffffff" opacity="0.34"/>
+    <polygon points="18,266 266,18 290,18 18,290" fill="#ffffff" opacity="0.18"/>
+    <polygon points="94,18 134,18 18,134 18,94" fill="#ffffff" opacity="0.22"/>
+  </g>
+
+  <!-- Heavy crisp black #120f1a cel ink rims -->
+  <circle cx="256" cy="256" r="172" fill="none" stroke="#120f1a" stroke-width="10"/>
+  <circle cx="256" cy="256" r="165" fill="none" stroke="#fef08a" stroke-width="3"/>
+  <circle cx="256" cy="256" r="224" fill="none" stroke="#120f1a" stroke-width="11"/>
+</svg>

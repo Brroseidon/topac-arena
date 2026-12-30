@@ -1,0 +1,7 @@
+Product ID,Published State,Purchase Type,Auto Translate,Locale; Title; Description,Auto Fill Prices,Price,Pricing Template ID
+topac_jeton_100,published,managed_by_android,false,"tr-TR; Başlangıç Kesesi; Hızlı güçlendirme için 100 Jeton.; en-US; Starter Pouch; 100 Jetons for quick upgrades.",true,TR; 29990000,
+topac_jeton_350,published,managed_by_android,false,"tr-TR; Savaşçı Sandığı; %15 ekstra bonuslu 350 Jeton.; en-US; Warrior Chest; 350 Jetons with 15% extra bonus.",true,TR; 89990000,
+topac_jeton_900,published,managed_by_android,false,"tr-TR; Şampiyon Hazinesi; Turnuva ustaları için 900 Jeton.; en-US; Champion Treasure; 900 Jetons for tournament masters.",true,TR; 199990000,
+topac_jeton_2500,published,managed_by_android,false,"tr-TR; Gök Tengri Kasası; %40 bonuslu dev 2500 Jeton paketi.; en-US; Sky Tengri Vault; Huge 2500 Jetons pack with 40% bonus.",true,TR; 449990000,
+topac_starter_bundle,published,managed_by_android,false,"tr-TR; Blader Başlangıç Paketi; 250 Jeton + 500 Altın + 100 Ruh Puanı.; en-US; Blader Starter Bundle; 250 Jetons + 500 Gold + 100 Spirit Points.",true,TR; 49990000,
+topac_no_ads_vip,published,managed_by_android,false,"tr-TR; VIP Reklamsız Kart; Anında 150 Jeton + Reklamsız Hızlı Ödül.; en-US; VIP No-Ads Pass; Instant 150 Jetons + Ad-Free Fast Rewards.",true,TR; 129990000,

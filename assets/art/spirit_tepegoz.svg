@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="field_tepegoz">
+      <circle cx="256" cy="256" r="172"/>
+    </clipPath>
+    <clipPath id="face_tepegoz">
+      <circle cx="256" cy="256" r="222"/>
+    </clipPath>
+    <path id="namearc_tepegoz" d="M55.0,284.3 A203,203 0 0,0 457.0,284.3"/>
+  </defs>
+
+  <!-- 4 authentic 1999 Bit-Chip locking tabs/notches -->
+  
+    <g transform="rotate(0 256 256)">
+      <polygon points="462,222 496,230 502,240 502,272 496,282 462,290" fill="#1e293b" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+      <polygon points="472,242 493,245 493,267 472,270" fill="#120f1a"/>
+      <line x1="470" y1="234" x2="491" y2="238" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <g transform="rotate(90 256 256)">
+      <polygon points="462,222 496,230 502,240 502,272 496,282 462,290" fill="#1e293b" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+      <polygon points="472,242 493,245 493,267 472,270" fill="#120f1a"/>
+      <line x1="470" y1="234" x2="491" y2="238" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <g transform="rotate(180 256 256)">
+      <polygon points="462,222 496,230 502,240 502,272 496,282 462,290" fill="#94a3b8" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+      <polygon points="472,242 493,245 493,267 472,270" fill="#120f1a"/>
+      <line x1="470" y1="234" x2="491" y2="238" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <g transform="rotate(270 256 256)">
+      <polygon points="462,222 496,230 502,240 502,272 496,282 462,290" fill="#94a3b8" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+      <polygon points="472,242 493,245 493,267 472,270" fill="#120f1a"/>
+      <line x1="470" y1="234" x2="491" y2="238" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+  <!-- Outer colored locking bezel (hard cel 3-tone ring) -->
+  <circle cx="256" cy="256" r="224" fill="#475569" stroke="#120f1a" stroke-width="11"/>
+  <g clip-path="url(#face_tepegoz)">
+    <!-- Top-left cel highlight arc on bezel -->
+    <path d="M81.2,349.0 A198,198 0 0,1 349.0,81.2" fill="none" stroke="#94a3b8" stroke-width="52"/>
+    <!-- Bottom-right cel shadow arc on bezel -->
+    <path d="M430.8,163.0 A198,198 0 0,1 163.0,430.8" fill="none" stroke="#1e293b" stroke-width="52"/>
+  </g>
+  <!-- Crisp molded seam grooves & top crest markers -->
+  <line x1="428" y1="256" x2="480" y2="256" stroke="#120f1a" stroke-width="6" transform="rotate(45 256 256)"/>
+  <line x1="428" y1="256" x2="480" y2="256" stroke="#120f1a" stroke-width="6" transform="rotate(135 256 256)"/>
+  <line x1="428" y1="256" x2="480" y2="256" stroke="#120f1a" stroke-width="6" transform="rotate(225 256 256)"/>
+  <line x1="428" y1="256" x2="480" y2="256" stroke="#120f1a" stroke-width="6" transform="rotate(315 256 256)"/>
+  
+  <polygon points="256,42 269,56 256,70 243,56" fill="#fbbf24" stroke="#120f1a" stroke-width="5"/>
+  <path d="M158,86 L186,74 L194,84 L166,96 Z" fill="#fbbf24" stroke="#120f1a" stroke-width="3.5"/>
+  <path d="M354,86 L326,74 L318,84 L346,96 Z" fill="#fbbf24" stroke="#120f1a" stroke-width="3.5"/>
+
+  <!-- Dark curved Turkish nameplate arc at bottom inside bezel -->
+  <path d="M72.0,371.0 A217,217 0 0,0 440.0,371.0 L401.9,347.1 A172,172 0 0,1 110.1,347.1 Z" fill="#120f1a" stroke="#120f1a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M110.1,354.4 A176,176 0 0,0 401.9,354.4 L398.6,352.2 A172,172 0 0,1 113.4,352.2 Z" fill="#fbbf24"/>
+  <path d="M76.1,377.3 A217,217 0 0,0 435.9,377.3 L432.6,375.1 A213,213 0 0,1 79.4,375.1 Z" fill="#fbbf24"/>
+  <text font-family="Arial Black, Impact, 'Trebuchet MS', sans-serif" font-weight="900" font-size="25" letter-spacing="3.2" fill="#fefce8">
+    <textPath href="#namearc_tepegoz" startOffset="50%" text-anchor="middle">TEPEGÖZ</textPath>
+  </text>
+
+  <!-- Circular inner Bit-Chip artwork field (golden-yellow #facc15 / carved wood) -->
+  <g clip-path="url(#field_tepegoz)">
+    
+    <circle cx="256" cy="256" r="174" fill="#facc15"/>
+    <path d="M256,256 L437.6,291.3 L426.7,327.4 Z" fill="#fde047"/>
+    <path d="M256,256 L359.5,409.4 L326.2,427.2 Z" fill="#fde047"/>
+    <path d="M256,256 L220.7,437.6 L184.6,426.7 Z" fill="#fde047"/>
+    <path d="M256,256 L102.6,359.5 L84.8,326.2 Z" fill="#fde047"/>
+    <path d="M256,256 L74.4,220.7 L85.3,184.6 Z" fill="#fde047"/>
+    <path d="M256,256 L152.5,102.6 L185.8,84.8 Z" fill="#fde047"/>
+    <path d="M256,256 L291.3,74.4 L327.4,85.3 Z" fill="#fde047"/>
+    <path d="M256,256 L409.4,152.5 L427.2,185.8 Z" fill="#fde047"/>
+    <!-- Crisp flat cel inner shadow crescent (bottom-right) -->
+    <path d="M398,148 A170,170 0 0,1 142,394 A170,170 0 0,0 398,148 Z" fill="#eab308"/>
+    <!-- Concentric anime target speed ring -->
+    <circle cx="256" cy="256" r="150" fill="none" stroke="#120f1a" stroke-width="4" opacity="0.22"/>
+    
+    <!-- Spiked fortress shoulder armor -->
+    <polygon points="84,368 120,210 182,172 256,192 330,172 392,210 428,368 344,398 168,398" fill="#334155" stroke="#120f1a" stroke-width="12" stroke-linejoin="round"/>
+    <polygon points="256,192 330,172 392,210 424,366 344,394 256,394" fill="#1e293b"/>
+    <!-- Molten amber armor seams -->
+    <path d="M126,268 L178,248 L194,296 M386,268 L334,248 L318,296" stroke="#f97316" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Center armored granite face plate -->
+    <polygon points="256,120 342,176 358,312 310,378 202,378 154,312 170,176" fill="#64748b" stroke="#120f1a" stroke-width="12" stroke-linejoin="round"/>
+    <polygon points="256,124 338,178 354,310 308,374 256,374" fill="#475569"/>
+    <!-- Heavy angular titan brow ridge -->
+    <polygon points="154,186 256,218 358,186 336,144 256,174 176,144" fill="#1e293b" stroke="#120f1a" stroke-width="10" stroke-linejoin="round"/>
+    <polygon points="178,154 256,182 334,154 320,170 256,196 192,170" fill="#f97316"/>
+    <!-- Iconic giant Cyclops eye -->
+    <circle cx="256" cy="256" r="56" fill="#fef08a" stroke="#120f1a" stroke-width="12"/>
+    <circle cx="256" cy="256" r="38" fill="#f97316" stroke="#120f1a" stroke-width="7"/>
+    <circle cx="256" cy="256" r="22" fill="#dc2626"/>
+    <circle cx="256" cy="256" r="14" fill="#120f1a"/>
+    <polygon points="228,224 250,224 238,244 222,240" fill="#ffffff"/>
+    <!-- Riveted steel war-jaw -->
+    <polygon points="190,326 322,326 306,376 206,376" fill="#1e293b" stroke="#120f1a" stroke-width="10" stroke-linejoin="round"/>
+    <line x1="224" y1="330" x2="224" y2="372" stroke="#94a3b8" stroke-width="8"/>
+    <line x1="256" y1="330" x2="256" y2="372" stroke="#94a3b8" stroke-width="8"/>
+    <line x1="288" y1="330" x2="288" y2="372" stroke="#94a3b8" stroke-width="8"/>
+    <circle cx="176" cy="282" r="7" fill="#fbbf24" stroke="#120f1a" stroke-width="3"/>
+    <circle cx="336" cy="282" r="7" fill="#fbbf24" stroke="#120f1a" stroke-width="3"/>
+        
+  </g>
+
+  <!-- Sharp diagonal white anime gloss reflection across top-left -->
+  <g clip-path="url(#face_tepegoz)">
+    <polygon points="18,176 176,18 232,18 18,232" fill="#ffffff" opacity="0.34"/>
+    <polygon points="18,266 266,18 290,18 18,290" fill="#ffffff" opacity="0.18"/>
+    <polygon points="94,18 134,18 18,134 18,94" fill="#ffffff" opacity="0.22"/>
+  </g>
+
+  <!-- Heavy crisp black #120f1a cel ink rims -->
+  <circle cx="256" cy="256" r="172" fill="none" stroke="#120f1a" stroke-width="10"/>
+  <circle cx="256" cy="256" r="165" fill="none" stroke="#fbbf24" stroke-width="3"/>
+  <circle cx="256" cy="256" r="224" fill="none" stroke="#120f1a" stroke-width="11"/>
+</svg>

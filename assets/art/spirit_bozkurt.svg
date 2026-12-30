@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="field_bozkurt">
+      <circle cx="256" cy="256" r="172"/>
+    </clipPath>
+    <clipPath id="face_bozkurt">
+      <circle cx="256" cy="256" r="222"/>
+    </clipPath>
+    <path id="namearc_bozkurt" d="M55.0,284.3 A203,203 0 0,0 457.0,284.3"/>
+  </defs>
+
+  <!-- 4 authentic 1999 Bit-Chip locking tabs/notches -->
+  
+    <g transform="rotate(0 256 256)">
+      <polygon points="462,222 496,230 502,240 502,272 496,282 462,290" fill="#0b4f4d" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+      <polygon points="472,242 493,245 493,267 472,270" fill="#120f1a"/>
+      <line x1="470" y1="234" x2="491" y2="238" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <g transform="rotate(90 256 256)">
+      <polygon points="462,222 496,230 502,240 502,272 496,282 462,290" fill="#0b4f4d" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+      <polygon points="472,242 493,245 493,267 472,270" fill="#120f1a"/>
+      <line x1="470" y1="234" x2="491" y2="238" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <g transform="rotate(180 256 256)">
+      <polygon points="462,222 496,230 502,240 502,272 496,282 462,290" fill="#2dd4bf" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+      <polygon points="472,242 493,245 493,267 472,270" fill="#120f1a"/>
+      <line x1="470" y1="234" x2="491" y2="238" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <g transform="rotate(270 256 256)">
+      <polygon points="462,222 496,230 502,240 502,272 496,282 462,290" fill="#2dd4bf" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+      <polygon points="472,242 493,245 493,267 472,270" fill="#120f1a"/>
+      <line x1="470" y1="234" x2="491" y2="238" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+  <!-- Outer colored locking bezel (hard cel 3-tone ring) -->
+  <circle cx="256" cy="256" r="224" fill="#0f766e" stroke="#120f1a" stroke-width="11"/>
+  <g clip-path="url(#face_bozkurt)">
+    <!-- Top-left cel highlight arc on bezel -->
+    <path d="M81.2,349.0 A198,198 0 0,1 349.0,81.2" fill="none" stroke="#2dd4bf" stroke-width="52"/>
+    <!-- Bottom-right cel shadow arc on bezel -->
+    <path d="M430.8,163.0 A198,198 0 0,1 163.0,430.8" fill="none" stroke="#0b4f4d" stroke-width="52"/>
+  </g>
+  <!-- Crisp molded seam grooves & top crest markers -->
+  <line x1="428" y1="256" x2="480" y2="256" stroke="#120f1a" stroke-width="6" transform="rotate(45 256 256)"/>
+  <line x1="428" y1="256" x2="480" y2="256" stroke="#120f1a" stroke-width="6" transform="rotate(135 256 256)"/>
+  <line x1="428" y1="256" x2="480" y2="256" stroke="#120f1a" stroke-width="6" transform="rotate(225 256 256)"/>
+  <line x1="428" y1="256" x2="480" y2="256" stroke="#120f1a" stroke-width="6" transform="rotate(315 256 256)"/>
+  
+  <polygon points="256,42 269,56 256,70 243,56" fill="#e0f2fe" stroke="#120f1a" stroke-width="5"/>
+  <path d="M158,86 L186,74 L194,84 L166,96 Z" fill="#e0f2fe" stroke="#120f1a" stroke-width="3.5"/>
+  <path d="M354,86 L326,74 L318,84 L346,96 Z" fill="#e0f2fe" stroke="#120f1a" stroke-width="3.5"/>
+
+  <!-- Dark curved Turkish nameplate arc at bottom inside bezel -->
+  <path d="M72.0,371.0 A217,217 0 0,0 440.0,371.0 L401.9,347.1 A172,172 0 0,1 110.1,347.1 Z" fill="#120f1a" stroke="#120f1a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M110.1,354.4 A176,176 0 0,0 401.9,354.4 L398.6,352.2 A172,172 0 0,1 113.4,352.2 Z" fill="#e0f2fe"/>
+  <path d="M76.1,377.3 A217,217 0 0,0 435.9,377.3 L432.6,375.1 A213,213 0 0,1 79.4,375.1 Z" fill="#e0f2fe"/>
+  <text font-family="Arial Black, Impact, 'Trebuchet MS', sans-serif" font-weight="900" font-size="25" letter-spacing="3.2" fill="#fefce8">
+    <textPath href="#namearc_bozkurt" startOffset="50%" text-anchor="middle">BOZKURT</textPath>
+  </text>
+
+  <!-- Circular inner Bit-Chip artwork field (golden-yellow #facc15 / carved wood) -->
+  <g clip-path="url(#field_bozkurt)">
+    
+    <circle cx="256" cy="256" r="174" fill="#facc15"/>
+    <path d="M256,256 L437.6,291.3 L426.7,327.4 Z" fill="#fde047"/>
+    <path d="M256,256 L359.5,409.4 L326.2,427.2 Z" fill="#fde047"/>
+    <path d="M256,256 L220.7,437.6 L184.6,426.7 Z" fill="#fde047"/>
+    <path d="M256,256 L102.6,359.5 L84.8,326.2 Z" fill="#fde047"/>
+    <path d="M256,256 L74.4,220.7 L85.3,184.6 Z" fill="#fde047"/>
+    <path d="M256,256 L152.5,102.6 L185.8,84.8 Z" fill="#fde047"/>
+    <path d="M256,256 L291.3,74.4 L327.4,85.3 Z" fill="#fde047"/>
+    <path d="M256,256 L409.4,152.5 L427.2,185.8 Z" fill="#fde047"/>
+    <!-- Crisp flat cel inner shadow crescent (bottom-right) -->
+    <path d="M398,148 A170,170 0 0,1 142,394 A170,170 0 0,0 398,148 Z" fill="#eab308"/>
+    <!-- Concentric anime target speed ring -->
+    <circle cx="256" cy="256" r="150" fill="none" stroke="#120f1a" stroke-width="4" opacity="0.22"/>
+    
+    <!-- Crisp comic lightning slashes -->
+    <polygon points="88,162 154,190 124,216 178,244 102,222 126,196" fill="#e0f2fe" stroke="#120f1a" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="424,162 358,190 388,216 334,244 410,222 386,196" fill="#e0f2fe" stroke="#120f1a" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Swept wolf ears -->
+    <polygon points="150,218 118,108 228,164" fill="#f0f9ff" stroke="#120f1a" stroke-width="11" stroke-linejoin="round"/>
+    <polygon points="156,194 138,136 202,168" fill="#0d9488"/>
+    <polygon points="362,218 394,108 284,164" fill="#f0f9ff" stroke="#120f1a" stroke-width="11" stroke-linejoin="round"/>
+    <polygon points="356,194 374,136 310,168" fill="#0d9488"/>
+    <!-- Jagged roaring mane blades -->
+    <polygon points="94,252 152,202 184,306 112,324 128,284" fill="#14b8a6" stroke="#120f1a" stroke-width="10" stroke-linejoin="round"/>
+    <polygon points="418,252 360,202 328,306 400,324 384,284" fill="#0f766e" stroke="#120f1a" stroke-width="10" stroke-linejoin="round"/>
+    <polygon points="122,334 186,294 214,368 156,374" fill="#e0f2fe" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+    <polygon points="390,334 326,294 298,368 356,374" fill="#7dd3fc" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+    <!-- Main wolf head (flat cel split light/shadow) -->
+    <polygon points="256,132 348,194 338,298 288,376 256,392 224,376 174,298 164,194" fill="#2dd4bf" stroke="#120f1a" stroke-width="12" stroke-linejoin="round"/>
+    <!-- Cel shadow half (right side) -->
+    <polygon points="256,136 344,196 334,296 286,372 256,386" fill="#0d9488"/>
+    <!-- Bold white muzzle/forehead blazer -->
+    <polygon points="256,142 308,200 288,286 256,316 224,286 204,200" fill="#f0f9ff" stroke="#120f1a" stroke-width="7" stroke-linejoin="round"/>
+    <polygon points="256,146 304,200 286,282 256,312" fill="#bae6fd"/>
+    <!-- Fierce angular crimson-white anime eyes -->
+    <polygon points="178,220 246,244 232,272 184,256" fill="#ef4444" stroke="#120f1a" stroke-width="8" stroke-linejoin="round"/>
+    <polygon points="334,220 266,244 280,272 328,256" fill="#ef4444" stroke="#120f1a" stroke-width="8" stroke-linejoin="round"/>
+    <polygon points="200,236 232,248 224,262 198,252" fill="#ffffff"/>
+    <polygon points="312,236 280,248 288,262 314,252" fill="#ffffff"/>
+    <circle cx="222" cy="252" r="5" fill="#120f1a"/>
+    <circle cx="290" cy="252" r="5" fill="#120f1a"/>
+    <!-- Snarling jaw & sharp fangs -->
+    <polygon points="210,294 256,282 302,294 284,362 256,378 228,362" fill="#120f1a" stroke="#120f1a" stroke-width="6"/>
+    <polygon points="222,300 256,292 290,300 280,318 256,324 232,318" fill="#e11d48"/>
+    <polygon points="220,302 234,334 244,304" fill="#ffffff" stroke="#120f1a" stroke-width="4"/>
+    <polygon points="292,302 278,334 268,304" fill="#ffffff" stroke="#120f1a" stroke-width="4"/>
+    <polygon points="244,352 256,332 268,352" fill="#ffffff" stroke="#120f1a" stroke-width="4"/>
+    <!-- Nose tip -->
+    <polygon points="236,274 276,274 256,294" fill="#120f1a"/>
+        
+  </g>
+
+  <!-- Sharp diagonal white anime gloss reflection across top-left -->
+  <g clip-path="url(#face_bozkurt)">
+    <polygon points="18,176 176,18 232,18 18,232" fill="#ffffff" opacity="0.34"/>
+    <polygon points="18,266 266,18 290,18 18,290" fill="#ffffff" opacity="0.18"/>
+    <polygon points="94,18 134,18 18,134 18,94" fill="#ffffff" opacity="0.22"/>
+  </g>
+
+  <!-- Heavy crisp black #120f1a cel ink rims -->
+  <circle cx="256" cy="256" r="172" fill="none" stroke="#120f1a" stroke-width="10"/>
+  <circle cx="256" cy="256" r="165" fill="none" stroke="#e0f2fe" stroke-width="3"/>
+  <circle cx="256" cy="256" r="224" fill="none" stroke="#120f1a" stroke-width="11"/>
+</svg>

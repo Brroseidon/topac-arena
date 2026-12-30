@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="field_umay">
+      <circle cx="256" cy="256" r="172"/>
+    </clipPath>
+    <clipPath id="face_umay">
+      <circle cx="256" cy="256" r="222"/>
+    </clipPath>
+    <path id="namearc_umay" d="M55.0,284.3 A203,203 0 0,0 457.0,284.3"/>
+  </defs>
+
+  <!-- 4 authentic 1999 Bit-Chip locking tabs/notches -->
+  
+    <g transform="rotate(0 256 256)">
+      <polygon points="462,222 496,230 502,240 502,272 496,282 462,290" fill="#065f46" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+      <polygon points="472,242 493,245 493,267 472,270" fill="#120f1a"/>
+      <line x1="470" y1="234" x2="491" y2="238" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <g transform="rotate(90 256 256)">
+      <polygon points="462,222 496,230 502,240 502,272 496,282 462,290" fill="#065f46" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+      <polygon points="472,242 493,245 493,267 472,270" fill="#120f1a"/>
+      <line x1="470" y1="234" x2="491" y2="238" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <g transform="rotate(180 256 256)">
+      <polygon points="462,222 496,230 502,240 502,272 496,282 462,290" fill="#34d399" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+      <polygon points="472,242 493,245 493,267 472,270" fill="#120f1a"/>
+      <line x1="470" y1="234" x2="491" y2="238" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <g transform="rotate(270 256 256)">
+      <polygon points="462,222 496,230 502,240 502,272 496,282 462,290" fill="#34d399" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+      <polygon points="472,242 493,245 493,267 472,270" fill="#120f1a"/>
+      <line x1="470" y1="234" x2="491" y2="238" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+  <!-- Outer colored locking bezel (hard cel 3-tone ring) -->
+  <circle cx="256" cy="256" r="224" fill="#059669" stroke="#120f1a" stroke-width="11"/>
+  <g clip-path="url(#face_umay)">
+    <!-- Top-left cel highlight arc on bezel -->
+    <path d="M81.2,349.0 A198,198 0 0,1 349.0,81.2" fill="none" stroke="#34d399" stroke-width="52"/>
+    <!-- Bottom-right cel shadow arc on bezel -->
+    <path d="M430.8,163.0 A198,198 0 0,1 163.0,430.8" fill="none" stroke="#065f46" stroke-width="52"/>
+  </g>
+  <!-- Crisp molded seam grooves & top crest markers -->
+  <line x1="428" y1="256" x2="480" y2="256" stroke="#120f1a" stroke-width="6" transform="rotate(45 256 256)"/>
+  <line x1="428" y1="256" x2="480" y2="256" stroke="#120f1a" stroke-width="6" transform="rotate(135 256 256)"/>
+  <line x1="428" y1="256" x2="480" y2="256" stroke="#120f1a" stroke-width="6" transform="rotate(225 256 256)"/>
+  <line x1="428" y1="256" x2="480" y2="256" stroke="#120f1a" stroke-width="6" transform="rotate(315 256 256)"/>
+  
+  <polygon points="256,42 269,56 256,70 243,56" fill="#fef08a" stroke="#120f1a" stroke-width="5"/>
+  <path d="M158,86 L186,74 L194,84 L166,96 Z" fill="#fef08a" stroke="#120f1a" stroke-width="3.5"/>
+  <path d="M354,86 L326,74 L318,84 L346,96 Z" fill="#fef08a" stroke="#120f1a" stroke-width="3.5"/>
+
+  <!-- Dark curved Turkish nameplate arc at bottom inside bezel -->
+  <path d="M72.0,371.0 A217,217 0 0,0 440.0,371.0 L401.9,347.1 A172,172 0 0,1 110.1,347.1 Z" fill="#120f1a" stroke="#120f1a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M110.1,354.4 A176,176 0 0,0 401.9,354.4 L398.6,352.2 A172,172 0 0,1 113.4,352.2 Z" fill="#fef08a"/>
+  <path d="M76.1,377.3 A217,217 0 0,0 435.9,377.3 L432.6,375.1 A213,213 0 0,1 79.4,375.1 Z" fill="#fef08a"/>
+  <text font-family="Arial Black, Impact, 'Trebuchet MS', sans-serif" font-weight="900" font-size="27" letter-spacing="5.0" fill="#fefce8">
+    <textPath href="#namearc_umay" startOffset="50%" text-anchor="middle">UMAY</textPath>
+  </text>
+
+  <!-- Circular inner Bit-Chip artwork field (golden-yellow #facc15 / carved wood) -->
+  <g clip-path="url(#field_umay)">
+    
+    <circle cx="256" cy="256" r="174" fill="#facc15"/>
+    <path d="M256,256 L437.6,291.3 L426.7,327.4 Z" fill="#fde047"/>
+    <path d="M256,256 L359.5,409.4 L326.2,427.2 Z" fill="#fde047"/>
+    <path d="M256,256 L220.7,437.6 L184.6,426.7 Z" fill="#fde047"/>
+    <path d="M256,256 L102.6,359.5 L84.8,326.2 Z" fill="#fde047"/>
+    <path d="M256,256 L74.4,220.7 L85.3,184.6 Z" fill="#fde047"/>
+    <path d="M256,256 L152.5,102.6 L185.8,84.8 Z" fill="#fde047"/>
+    <path d="M256,256 L291.3,74.4 L327.4,85.3 Z" fill="#fde047"/>
+    <path d="M256,256 L409.4,152.5 L427.2,185.8 Z" fill="#fde047"/>
+    <!-- Crisp flat cel inner shadow crescent (bottom-right) -->
+    <path d="M398,148 A170,170 0 0,1 142,394 A170,170 0 0,0 398,148 Z" fill="#eab308"/>
+    <!-- Concentric anime target speed ring -->
+    <circle cx="256" cy="256" r="150" fill="none" stroke="#120f1a" stroke-width="4" opacity="0.22"/>
+    
+    <!-- Sweeping phoenix flame-wings -->
+    <polygon points="256,268 92,158 122,226 84,246 154,296 118,334 218,338" fill="#10b981" stroke="#120f1a" stroke-width="10" stroke-linejoin="round"/>
+    <polygon points="256,268 122,196 168,266 146,306 218,322" fill="#f97316"/>
+    <polygon points="256,268 420,158 390,226 428,246 358,296 394,334 294,338" fill="#047857" stroke="#120f1a" stroke-width="10" stroke-linejoin="round"/>
+    <polygon points="256,268 390,196 344,266 366,306 294,322" fill="#dc2626"/>
+    <!-- Twin golden tail crests -->
+    <polygon points="218,332 204,404 256,368 308,404 294,332" fill="#fef08a" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+    <!-- Radiant crowned phoenix head -->
+    <polygon points="256,88 282,162 256,192 230,162" fill="#dc2626" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+    <polygon points="256,144 322,202 308,284 256,348 204,284 190,202" fill="#fef3c7" stroke="#120f1a" stroke-width="12" stroke-linejoin="round"/>
+    <polygon points="256,148 318,204 304,282 256,342" fill="#fde047"/>
+    <!-- Sharp emerald forehead plume -->
+    <polygon points="256,162 292,216 256,258 220,216" fill="#059669" stroke="#120f1a" stroke-width="7"/>
+    <polygon points="256,178 272,216 256,238 240,216" fill="#ffffff"/>
+    <!-- Piercing avian eyes -->
+    <polygon points="200,224 248,244 232,268 202,252" fill="#120f1a" stroke="#120f1a" stroke-width="5"/>
+    <polygon points="214,236 240,248 228,258" fill="#fef08a"/>
+    <polygon points="312,224 264,244 280,268 310,252" fill="#120f1a" stroke="#120f1a" stroke-width="5"/>
+    <polygon points="298,236 272,248 284,258" fill="#fef08a"/>
+    <!-- Fierce crimson hooked beak -->
+    <polygon points="228,266 284,266 256,342" fill="#dc2626" stroke="#120f1a" stroke-width="9" stroke-linejoin="round"/>
+    <polygon points="256,270 280,270 256,336" fill="#991b1b"/>
+    <polygon points="236,272 254,272 248,302" fill="#fef08a"/>
+        
+  </g>
+
+  <!-- Sharp diagonal white anime gloss reflection across top-left -->
+  <g clip-path="url(#face_umay)">
+    <polygon points="18,176 176,18 232,18 18,232" fill="#ffffff" opacity="0.34"/>
+    <polygon points="18,266 266,18 290,18 18,290" fill="#ffffff" opacity="0.18"/>
+    <polygon points="94,18 134,18 18,134 18,94" fill="#ffffff" opacity="0.22"/>
+  </g>
+
+  <!-- Heavy crisp black #120f1a cel ink rims -->
+  <circle cx="256" cy="256" r="172" fill="none" stroke="#120f1a" stroke-width="10"/>
+  <circle cx="256" cy="256" r="165" fill="none" stroke="#fef08a" stroke-width="3"/>
+  <circle cx="256" cy="256" r="224" fill="none" stroke="#120f1a" stroke-width="11"/>
+</svg>

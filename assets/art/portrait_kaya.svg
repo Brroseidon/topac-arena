@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="pbg_portrait_kaya.svg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b1018"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="34" fill="url(#pbg_portrait_kaya.svg)"/>
+  <path d="M256,230 L636.0,230.0 L624.5,322.8 Z" fill="#ffffff" opacity="0.14"/>
+  <path d="M256,230 L492.9,527.1 L413.2,576.0 Z" fill="#ffffff" opacity="0.14"/>
+  <path d="M256,230 L171.4,600.5 L83.5,568.6 Z" fill="#ffffff" opacity="0.14"/>
+  <path d="M256,230 L-86.4,394.9 L-116.3,306.2 Z" fill="#ffffff" opacity="0.14"/>
+  <path d="M256,230 L-86.4,65.1 L-35.7,-13.5 Z" fill="#ffffff" opacity="0.14"/>
+  <path d="M256,230 L171.4,-140.5 L264.5,-149.9 Z" fill="#ffffff" opacity="0.14"/>
+  <path d="M256,230 L492.9,-67.1 L558.3,-0.2 Z" fill="#ffffff" opacity="0.14"/>
+  <!-- Anime jacket shoulders -->
+  <path d="M52,512 L116,386 L256,368 L396,386 L460,512 Z" fill="#7f1d1d" stroke="#120f1a" stroke-width="12" stroke-linejoin="round"/>
+  <polygon points="198,376 256,488 314,376" fill="#f59e0b" stroke="#120f1a" stroke-width="9"/>
+  <!-- Neck -->
+  <rect x="220" y="328" width="72" height="66" rx="14" fill="#e8be9e" stroke="#120f1a" stroke-width="10"/>
+  <!-- Pointed 1999-2005 shonen anime head -->
+  <path d="M148,196 Q150,98 256,98 Q362,98 364,196 Q356,306 256,366 Q156,306 148,196 Z" fill="#e8be9e" stroke="#120f1a" stroke-width="12" stroke-linejoin="round"/>
+  <!-- Expressive Anime Eyes -->
+  <g>
+    <ellipse cx="206" cy="236" rx="28" ry="22" fill="#ffffff" stroke="#120f1a" stroke-width="8"/>
+    <ellipse cx="208" cy="238" rx="15" ry="18" fill="#1d4ed8"/>
+    <circle cx="208" cy="238" r="8" fill="#0d0b14"/>
+    <circle cx="199" cy="228" r="6" fill="#ffffff"/>
+    <path d="M172,216 Q206,192 238,214" fill="none" stroke="#120f1a" stroke-width="11" stroke-linecap="round"/>
+    <ellipse cx="306" cy="236" rx="28" ry="22" fill="#ffffff" stroke="#120f1a" stroke-width="8"/>
+    <ellipse cx="304" cy="238" rx="15" ry="18" fill="#1d4ed8"/>
+    <circle cx="304" cy="238" r="8" fill="#0d0b14"/>
+    <circle cx="295" cy="228" r="6" fill="#ffffff"/>
+    <path d="M274,214 Q306,192 340,216" fill="none" stroke="#120f1a" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <!-- Angular Nose -->
+  <path d="M256,258 L248,292 L262,294" fill="none" stroke="#120f1a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M214,328 Q264,344 302,316" fill="none" stroke="#120f1a" stroke-width="8" stroke-linecap="round"/>
+  <!-- Bold Anime Hair -->
+  <path d="M128,224 Q112,110 218,74 L256,36 L292,76 Q396,102 384,224 Q354,148 318,162 Q296,120 264,158 Q232,112 198,168 Q160,144 128,224 Z" fill="#4a2511" stroke="#120f1a" stroke-width="12" stroke-linejoin="round"/>
+  <!-- Hair shine highlight band -->
+  <path d="M176,124 Q256,96 336,124" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.42"/>
+  
+        <!-- Extra tall spiky hair -->
+        <polygon points="154,104 92,46 196,76" fill="#4a2511" stroke="#120f1a" stroke-width="10"/>
+        <polygon points="358,104 420,46 316,76" fill="#4a2511" stroke="#120f1a" stroke-width="10"/>
+        
+  <rect x="6" y="6" width="500" height="500" rx="30" fill="none" stroke="#f59e0b" stroke-width="10"/>
+</svg>
