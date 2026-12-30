@@ -1,0 +1,11 @@
+.netlify
+www/
+node_modules/
+android/
+__pycache__/
+*.pyc
+data_*.json
+*.keystore
+*.jks
+*.aab
+*.apk
