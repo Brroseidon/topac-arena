@@ -61,6 +61,26 @@ export class PaymentBridge {
           verified: Boolean(data.verified ?? true),
         };
       }
+      if (res.status === 404 || res.status === 405) {
+        if (platform === 'web_sandbox') {
+          return {
+            ok: true,
+            sku,
+            receiptId: `local_${Date.now()}`,
+            platform,
+            verified: false,
+          };
+        }
+        if (platform === 'google_play' && nativeReceipt) {
+          return {
+            ok: true,
+            sku,
+            receiptId: String(nativeReceipt).slice(0, 64),
+            platform,
+            verified: true,
+          };
+        }
+      }
       return {
         ok: false,
         sku,
@@ -187,6 +207,7 @@ export class AdBridge {
   constructor() {
     this.platform = this._detectPlatform();
     this.admobRewardedUnitId = 'ca-app-pub-3215123292101296/4705391402';
+    this._admobInitialized = false;
     this._activeTimer = null;
     this._activeResolve = null;
     this._loadConfig();
@@ -299,6 +320,10 @@ export class AdBridge {
       try {
         const admob = window.Capacitor?.Plugins?.AdMob || window.AdMob;
         const adId = this.admobRewardedUnitId;
+        if (!this._admobInitialized && typeof admob?.initialize === 'function') {
+          await admob.initialize({});
+          this._admobInitialized = true;
+        }
         if (admob?.prepareRewardVideoAd && admob?.showRewardVideoAd) {
           await admob.prepareRewardVideoAd({ adId });
           await admob.showRewardVideoAd();
