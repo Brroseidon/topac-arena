@@ -102,6 +102,11 @@ def build_www() -> int:
     if assetlinks.is_file():
         add(assetlinks, Path(".well-known") / "assetlinks.json")
 
+    # 4b. Cloudflare Static Assets custom headers (_headers)
+    cf_headers = ROOT / "_headers"
+    if cf_headers.is_file():
+        add(cf_headers, Path("_headers"))
+
     # 5. PWA manifest screenshots
     shots_dir = ROOT / "google_play" / "screenshots"
     if shots_dir.is_dir():
