@@ -13,7 +13,7 @@ Depoda hazır bulunan iş akışı: [`.github/workflows/android-play-build.yml`]
 
 1. Proje klasörünü bir GitHub deposuna yükleyin (`git push`).
 2. İsteğe bağlı olarak GitHub deposunda **Settings → Secrets and variables → Actions** altına şu gizli değişkenleri ekleyin:
-   - `ADMOB_APP_ID`: Gerçek AdMob Uygulama Kimliğiniz (boş bırakılırsa Google'ın resmi test App ID'si `ca-app-pub-3940256099942544~3347511713` kullanılır).
+   - `ADMOB_APP_ID`: Gerçek AdMob Uygulama Kimliğiniz (`ca-app-pub-3215123292101296~5131310545`).
    - `ANDROID_KEYSTORE_BASE64`: Release keystore dosyasının base64 çıktısı.
    - `ANDROID_KEYSTORE_PASSWORD`: Keystore şifresi.
    - `ANDROID_KEY_ALIAS`: Anahtar takma adı (ör. `topac-release`).
@@ -46,10 +46,13 @@ Depoda hazır bulunan iş akışı: [`.github/workflows/android-play-build.yml`]
 
 Oyunu HTTPS alan adında barındırıyorsanız Chrome TWA ile de paketleyebilirsiniz:
 
-1. Oyunu HTTPS üzerinden yayınlayın ve `twa-manifest.json` içindeki `topac.example.com` değerlerini kendi alan adınızla değiştirin.
+1. Canlı HTTPS adresleri:
+   - **Ana Site (Cloudflare Workers):** https://topac-arena.sd-artstudio07.workers.dev/
+   - **Yedek Site (GitHub Pages):** https://brroseidon.github.io/topac-arena/
+   - **Gizlilik Politikası:** https://topac-arena.sd-artstudio07.workers.dev/privacy
 2. Play Console'daki SHA-256 uygulama imzalama parmak izini `.well-known/assetlinks.json` dosyasına yazın ve şu adreste erişilebilir kılın:
    ```
-   https://ALAN-ADINIZ/.well-known/assetlinks.json
+   https://topac-arena.sd-artstudio07.workers.dev/.well-known/assetlinks.json
    ```
 3. Bubblewrap ile paketi üretin:
    ```bash
@@ -74,8 +77,9 @@ Projede mağaza yayını için hazırlanmış hazır dosyalar:
    - Play Console → **Monetize → Products → In-app products → Import** üzerinden `google_play/play_products.csv` dosyasını içe aktarın.
    - 6 SKU: `topac_jeton_100`, `topac_jeton_350`, `topac_jeton_900`, `topac_jeton_2500`, `topac_starter_bundle`, `topac_no_ads_vip`.
 4. **Gizlilik Politikası & Veri Silme URL'si**:
-   - `privacy.html` sayfasını HTTPS üzerinden yayınlayın ve Play Console → **App content → Privacy policy** alanına URL'sini (`https://ALAN-ADINIZ/privacy.html`) girin.
-   - Sayfa içindeki `destek@topac.example.com` adresini gerçek destek e-postanızla güncelleyin.
+   - Play Console → **App content → Privacy policy** alanına canlı URL'yi girin:
+     `https://topac-arena.sd-artstudio07.workers.dev/privacy`
+   - Destek e-postası: `sd.artstudio07@gmail.com`
 5. **Canlı Sunucu Yapılandırması (`server.py`)**:
    - Ortam değişkenleri ile yapılandırılabilir:
      - `GOOGLE_PLAY_PACKAGE_NAME` (varsayılan: `com.topac.arena`)
