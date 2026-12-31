@@ -10,3 +10,5 @@ data_*.json
 *.jks
 *.aab
 *.apk
+google_play/KEYSTORE_YEDEK_GIZLI.txt
+google_play/release/
