@@ -1,4 +1,5 @@
 .netlify
+.cloudflare
 www/
 node_modules/
 android/
