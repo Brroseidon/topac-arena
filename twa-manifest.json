@@ -1,6 +1,6 @@
 {
   "packageId": "com.topac.arena",
-  "host": "brroseidon.github.io",
+  "host": "topac-arena.sd-artstudio07.workers.dev",
   "name": "TOPAÇ — Kutsal Ruhlar Arenası",
   "launcherName": "TOPAÇ",
   "display": "fullscreen",
@@ -12,19 +12,19 @@
   "navigationDividerColorDark": "#090c14",
   "backgroundColor": "#090c14",
   "enableNotifications": false,
-  "startUrl": "/topac-arena/",
-  "iconUrl": "https://brroseidon.github.io/topac-arena/assets/icons/icon-512.png",
-  "maskableIconUrl": "https://brroseidon.github.io/topac-arena/assets/icons/icon-512.png",
+  "startUrl": "/",
+  "iconUrl": "https://topac-arena.sd-artstudio07.workers.dev/assets/icons/icon-512.png",
+  "maskableIconUrl": "https://topac-arena.sd-artstudio07.workers.dev/assets/icons/icon-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
-    "path": "./android.keystore",
+    "path": "./topac-upload.keystore",
     "alias": "topac-release"
   },
   "appVersionName": "1.0.0",
   "appVersionCode": 1,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
-  "webManifestUrl": "https://brroseidon.github.io/topac-arena/manifest.json",
+  "webManifestUrl": "https://topac-arena.sd-artstudio07.workers.dev/manifest.json",
   "fallbackType": "customtabs",
   "features": {
     "playBilling": {
@@ -37,10 +37,15 @@
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
-  "fullScopeUrl": "https://brroseidon.github.io/topac-arena/",
+  "fullScopeUrl": "https://topac-arena.sd-artstudio07.workers.dev/",
   "minSdkVersion": 24,
   "orientation": "landscape",
-  "fingerprints": [],
+  "fingerprints": [
+    {
+      "name": "upload-key",
+      "value": "7C:BB:5B:66:F8:29:52:10:23:D3:92:A1:C5:B7:5E:0E:CE:A9:7C:4B:CB:32:EC:B2:7E:58:28:70:41:CA:D5:FC"
+    }
+  ],
   "additionalTrustedOrigins": [],
   "retainedBundles": [],
   "appVersion": "1"
